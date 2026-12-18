@@ -1,0 +1,13 @@
+
+> incident-tracker-server@1.0.0 test
+> jest --runInBand
+
+PASS tests/auth.test.js (8.201 s)
+PASS tests/incidents.test.js (5.33 s)
+PASS tests/utils.test.js
+
+Test Suites: 3 passed, 3 total
+Tests:       54 passed, 54 total
+Snapshots:   0 total
+Time:        14.379 s, estimated 33 s
+Ran all test suites.
