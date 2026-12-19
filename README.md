@@ -310,6 +310,7 @@ The suite uses Jest, Supertest and an in-memory MongoDB (`mongodb-memory-server`
 
 Latest result: 3 test suites, 54 tests, all passing. Full output: [`docs/test-results.txt`](docs/test-results.txt).
 
+---
 
 ### Manual workflow tests
 
@@ -328,6 +329,8 @@ Latest result: 3 test suites, 54 tests, all passing. Full output: [`docs/test-re
 | 11 | Export CSV with a filter on | Only matching rows downloaded | Pass: the CSV contained only the filtered rows |
 | 12 | Stop the API and use the app | "Cannot reach the server" message with retry | Pass: "Cannot reach the server" message shown with a Retry button |
 
+---
+
 ### Bugs found and fixed
 
 | Bug | Cause | Fix | How I verified it |
@@ -336,7 +339,6 @@ Latest result: 3 test suites, 54 tests, all passing. Full output: [`docs/test-re
 | Editing an incident left no trace in its timeline | `update` only saved the fields | `describeChanges()` in `utils/changes.js` adds an `edit` timeline entry, and the resolution logic and trends skip `edit` entries so editing a resolved incident is not counted as a new resolution | I added 3 tests, and `npm test` now shows 57 passing. When I temporarily removed the `kind` filter in the trends query, the resolution test failed. I restored it and all tests passed |
 
 ---
-
 
 ## Security notes
 
