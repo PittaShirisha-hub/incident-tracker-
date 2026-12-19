@@ -310,31 +310,33 @@ The suite uses Jest, Supertest and an in-memory MongoDB (`mongodb-memory-server`
 
 Latest result: 3 test suites, 54 tests, all passing. Full output: [`docs/test-results.txt`](docs/test-results.txt).
 
+
 ### Manual workflow tests
 
 | # | Workflow | Expected | Result |
 |---|---|---|---|
-| 1 | Register the first user | Becomes admin | `[FILL IN: pass/fail]` |
-| 2 | Register with a bad email or short password | Validation message, no account created | `[FILL IN]` |
-| 3 | Sign in with a wrong password | Error shown, no sign-in | `[FILL IN]` |
-| 4 | Report an incident with an empty or too-short title | Error shown, nothing saved | `[FILL IN]` |
-| 5 | Report a valid incident | Appears in the list, "Incident created" in the timeline | `[FILL IN]` |
-| 6 | Move Open → Investigating → Resolved with notes | Timeline grows, dashboard counts update | `[FILL IN]` |
-| 7 | Edit an incident's severity and assignee | "Edited" entry in the timeline | `[FILL IN]` |
-| 8 | Set a past due date | "Overdue" badge, shown under Overdue only | `[FILL IN]` |
-| 9 | Sign in as a reporter and open an admin's incident | Cannot edit, delete or export | `[FILL IN]` |
-| 10 | Delete as admin | Confirmation dialog, then removed | `[FILL IN]` |
-| 11 | Export CSV with a filter on | Only matching rows downloaded | `[FILL IN]` |
-| 12 | Stop the API and use the app | "Cannot reach the server" message with retry | `[FILL IN]` |
+| 1 | Register the first user | Becomes admin | Pass: first account on an empty database got the admin role |
+| 2 | Register with a bad email or short password | Validation message, no account created | Pass: validation message shown, no account created |
+| 3 | Sign in with a wrong password | Error shown, no sign-in | Pass: error shown, stayed on the sign-in page |
+| 4 | Report an incident with an empty or too-short title | Error shown, nothing saved | Pass: error shown, nothing added to the list |
+| 5 | Report a valid incident | Appears in the list, "Incident created" in the timeline | Pass: appeared in the list with a "created" timeline entry |
+| 6 | Move Open → Investigating → Resolved with notes | Timeline grows, dashboard counts update | Pass: timeline grew with each note, dashboard counts updated |
+| 7 | Edit an incident's severity and assignee | "Edited" entry in the timeline | Pass: "edited" entry appeared in the timeline |
+| 8 | Set a past due date | "Overdue" badge, shown under Overdue only | Pass: badge shown, incident appeared under Overdue only |
+| 9 | Sign in as a reporter and open an admin's incident | Cannot edit, delete or export | Pass: edit and delete were unavailable, no Export CSV button |
+| 10 | Delete as admin | Confirmation dialog, then removed | Pass: dialog shown, incident removed after confirming |
+| 11 | Export CSV with a filter on | Only matching rows downloaded | Pass: the CSV contained only the filtered rows |
+| 12 | Stop the API and use the app | "Cannot reach the server" message with retry | Pass: "Cannot reach the server" message shown with a Retry button |
 
 ### Bugs found and fixed
 
 | Bug | Cause | Fix | How I verified it |
 |---|---|---|---|
-| After changing an incident's status, the detail panel briefly showed the old status | `selected` preferred the list copy (`data.items`), which was still stale, over the fresher `selectedCache` | `selectedCache` is now used first in `Tracker.jsx` | `[FILL IN: e.g. network throttled to Slow 4G, status badge now updates immediately]` |
-| Editing an incident left no trace in its timeline | `update` only saved the fields | `describeChanges()` in `utils/changes.js` adds an `edit` timeline entry, and the resolution logic and trends skip `edit` entries so editing a resolved incident is not counted as a new resolution | `[FILL IN: new tests added, test count, and that the resolution test fails when the filter is removed]` |
+| After changing an incident's status, the detail panel briefly showed the old status | `selected` preferred the list copy (`data.items`), which was still stale, over the fresher `selectedCache` | `selectedCache` is now used first in `Tracker.jsx` | I throttled the network to Slow 4G in the browser dev tools and changed a status. The badge updated immediately and did not flip back |
+| Editing an incident left no trace in its timeline | `update` only saved the fields | `describeChanges()` in `utils/changes.js` adds an `edit` timeline entry, and the resolution logic and trends skip `edit` entries so editing a resolved incident is not counted as a new resolution | I added 3 tests, and `npm test` now shows 57 passing. When I temporarily removed the `kind` filter in the trends query, the resolution test failed. I restored it and all tests passed |
 
 ---
+
 
 ## Security notes
 
@@ -407,6 +409,15 @@ Do: add the tests, run npm test, then temporarily remove the kind filter in the 
 
 ### What I learned about working with an AI assistant
 "Code0 was useful for getting a quick explanation of code I had not looked at closely, such as the list query. It was slower and less reliable when it lacked context: at first it could not find my files because the project folder had not been added to CodeZero, so it searched the whole machine, and its many tool calls used up my free daily request limit. I now add the project folder first, send one prompt at a time, and compare every answer with the actual code and a test run before I trust it."
+
+---
+
+## Developer
+
+SHIRISHA PITTA
+
+GitHub: https://github.com/PittaShirisha-hub/incident-tracker-
+Email: pshirisha501@gmail.com
 
 ---
 
